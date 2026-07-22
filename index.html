@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写给你的信 · 初恋手记</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF3EC;
+    --paper-deep:#F5E8DC;
+    --sakura:#F3BFCB;
+    --sakura-deep:#E79DAE;
+    --rose:#CD5D78;
+    --rose-deep:#B14964;
+    --sage:#8FA888;
+    --gold:#CB9B4C;
+    --ink:#5A4438;
+    --ink-soft:#8A7364;
+    --tape:#F7D8DE;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(243,191,203,0.35), transparent 45%),
+      radial-gradient(ellipse at 90% 15%, rgba(143,168,136,0.18), transparent 40%),
+      repeating-linear-gradient(180deg, transparent 0 38px, rgba(90,68,56,0.045) 38px 39px),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Noto Serif SC", serif;
+    line-height:1.95;
+    letter-spacing:0.02em;
+    overflow-x:hidden;
+  }
+
+  /* ---------- floating cute doodles ---------- */
+  .doodle{
+    position:fixed;
+    pointer-events:none;
+    opacity:0.5;
+    z-index:0;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,0.05));
+  }
+  .doodle svg{display:block;}
+  .d1{top:6%; left:3%; width:34px; animation:float1 7s ease-in-out infinite;}
+  .d2{top:22%; right:4%; width:26px; animation:float2 8.5s ease-in-out infinite;}
+  .d3{top:48%; left:2%; width:22px; animation:float1 6s ease-in-out infinite;}
+  .d4{top:65%; right:3%; width:30px; animation:float2 9s ease-in-out infinite;}
+  .d5{top:85%; left:5%; width:24px; animation:float1 7.5s ease-in-out infinite;}
+  .d6{top:35%; right:6%; width:20px; animation:float1 6.5s ease-in-out infinite;}
+
+  @keyframes float1{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-14px) rotate(4deg);}}
+  @keyframes float2{0%,100%{transform:translateY(0) rotate(5deg);}50%{transform:translateY(12px) rotate(-5deg);}}
+
+  @media (max-width: 900px){ .doodle{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:78vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 24px 40px;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(243,191,203,0.5), transparent 55%);
+    z-index:0;
+  }
+
+  .hero-eyebrow{
+    position:relative;
+    z-index:1;
+    font-family:"Zhi Mang Xing", cursive;
+    font-size:22px;
+    color:var(--rose-deep);
+    letter-spacing:0.35em;
+    margin-bottom:6px;
+  }
+
+  .hero h1{
+    position:relative;
+    z-index:1;
+    font-family:"Ma Shan Zheng", cursive;
+    font-weight:400;
+    font-size:clamp(52px, 11vw, 108px);
+    color:var(--rose-deep);
+    margin:0 0 18px;
+    line-height:1.1;
+    text-shadow:2px 2px 0 rgba(255,255,255,0.6);
+  }
+
+  .hero p.sub{
+    position:relative;
+    z-index:1;
+    max-width:520px;
+    font-size:16px;
+    color:var(--ink-soft);
+    margin:0 auto;
+  }
+
+  .hero-photo{
+    position:relative;
+    z-index:1;
+    margin-top:34px;
+  }
+
+  .polaroid{
+    background:#fff;
+    padding:14px 14px 46px;
+    box-shadow:0 18px 40px -14px rgba(90,68,56,0.35), 0 2px 6px rgba(90,68,56,0.12);
+    border-radius:3px;
+    display:inline-block;
+    position:relative;
+  }
+
+  .polaroid img{
+    display:block;
+    width:230px;
+    height:290px;
+    object-fit:cover;
+    border-radius:1px;
+  }
+
+  .polaroid .cap{
+    position:absolute;
+    bottom:12px;
+    left:0;
+    right:0;
+    text-align:center;
+    font-family:"Zhi Mang Xing", cursive;
+    font-size:17px;
+    color:var(--rose-deep);
+  }
+
+  .tape{
+    position:absolute;
+    width:74px;
+    height:26px;
+    background:linear-gradient(180deg, var(--tape), #f0c3ca 60%, var(--tape));
+    opacity:0.85;
+    box-shadow:0 2px 4px rgba(0,0,0,0.08);
+  }
+  .tape.top{ top:-13px; left:50%; transform:translateX(-50%) rotate(-3deg); }
+  .tape.corner{ width:56px; height:22px; }
+
+  .scroll-hint{
+    position:relative;
+    z-index:1;
+    margin-top:44px;
+    font-family:"Zhi Mang Xing", cursive;
+    font-size:14px;
+    color:var(--ink-soft);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .scroll-hint .arrow{
+    width:1px; height:34px;
+    background:linear-gradient(180deg, var(--ink-soft), transparent);
+    animation:scrollpulse 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollpulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ---------- letter ---------- */
+  .letter-wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:20px 28px 100px;
+    position:relative;
+    z-index:1;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:6px 0 44px;
+    color:var(--sakura-deep);
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--sakura-deep), transparent);
+  }
+  .divider svg{width:18px; height:18px; flex:none;}
+
+  .salutation{
+    font-family:"Ma Shan Zheng", cursive;
+    font-size:38px;
+    color:var(--rose-deep);
+    margin:0 0 28px;
+  }
+
+  .letter p{
+    font-size:17.5px;
+    color:var(--ink);
+    margin:0 0 30px;
+    text-align:justify;
+    text-indent:2em;
+  }
+
+  .letter p::first-letter{
+    font-size:1.4em;
+    color:var(--rose-deep);
+  }
+
+  /* floated photo blocks inside the letter */
+  .fig{
+    margin:6px 0 18px 26px;
+    text-align:center;
+  }
+  .fig.left{ float:left; margin:6px 26px 18px 0; }
+  .fig.right{ float:right; margin:6px 0 18px 26px; }
+
+  .fig .polaroid{ padding:9px 9px 32px; }
+  .fig .polaroid img{ width:168px; height:210px; }
+  .fig .cap{ font-size:14px; bottom:9px; }
+  .fig .tape{ width:50px; height:18px; }
+
+  .fig.rotate-l .polaroid{ transform:rotate(-4deg); }
+  .fig.rotate-r .polaroid{ transform:rotate(4deg); }
+
+  @media (max-width: 640px){
+    .fig.left, .fig.right{
+      float:none;
+      margin:26px auto;
+      display:table;
+    }
+    .letter p{ font-size:16px; }
+  }
+
+  .clearfix::after{ content:""; display:table; clear:both; }
+
+  /* ---------- gallery / closing ---------- */
+  .gallery-title{
+    text-align:center;
+    font-family:"Ma Shan Zheng", cursive;
+    font-size:34px;
+    color:var(--rose-deep);
+    margin:70px 0 34px;
+  }
+
+  .gallery{
+    display:flex;
+    justify-content:center;
+    gap:34px;
+    flex-wrap:wrap;
+    margin-bottom:80px;
+  }
+
+  .gallery .polaroid img{ width:200px; height:250px; }
+  .gallery .polaroid{ transform:rotate(-3deg); }
+  .gallery .polaroid:nth-child(2){ transform:rotate(3deg); }
+
+  .signature{
+    text-align:center;
+    padding:0 24px 100px;
+    position:relative;
+    z-index:1;
+  }
+
+  .signature .line{
+    font-family:"Zhi Mang Xing", cursive;
+    font-size:20px;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+
+  .signature .name{
+    font-family:"Ma Shan Zheng", cursive;
+    font-size:44px;
+    color:var(--rose-deep);
+  }
+
+  .heart-seal{
+    width:52px;
+    height:52px;
+    margin:26px auto 0;
+    color:var(--rose);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+
+  footer{
+    text-align:center;
+    padding:26px;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:0.15em;
+  }
+</style>
+</head>
+<body>
+
+  <!-- cute floating doodles -->
+  <div class="doodle d1"><svg viewBox="0 0 24 24" fill="var(--rose)"><path d="M12 21s-7.2-4.6-9.8-9.1C.6 8.8 2 5 5.6 5c2 0 3.4 1.1 4.4 2.7C11 6.1 12.4 5 14.4 5 18 5 19.4 8.8 17.8 11.9 19.2 4.6 12 21 12 21z"/></svg></div>
+  <div class="doodle d2"><svg viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2l2.7 6.6L22 9l-5.4 4.6L18 21l-6-3.9L6 21l1.4-7.4L2 9l7.3-.4z"/></svg></div>
+  <div class="doodle d3"><svg viewBox="0 0 24 24" fill="var(--sage)"><path d="M4 14c0-4 3-7 8-9 5 2 8 5 8 9a8 8 0 1 1-16 0z"/><circle cx="9" cy="13" r="1" fill="var(--paper)"/><circle cx="15" cy="13" r="1" fill="var(--paper)"/></svg></div>
+  <div class="doodle d4"><svg viewBox="0 0 24 24" fill="var(--rose)"><path d="M12 21s-7.2-4.6-9.8-9.1C.6 8.8 2 5 5.6 5c2 0 3.4 1.1 4.4 2.7C11 6.1 12.4 5 14.4 5 18 5 19.4 8.8 17.8 11.9 19.2 4.6 12 21 12 21z"/></svg></div>
+  <div class="doodle d5"><svg viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2l2.7 6.6L22 9l-5.4 4.6L18 21l-6-3.9L6 21l1.4-7.4L2 9l7.3-.4z"/></svg></div>
+  <div class="doodle d6"><svg viewBox="0 0 24 24" fill="var(--sakura-deep)"><path d="M12 21s-7.2-4.6-9.8-9.1C.6 8.8 2 5 5.6 5c2 0 3.4 1.1 4.4 2.7C11 6.1 12.4 5 14.4 5 18 5 19.4 8.8 17.8 11.9 19.2 4.6 12 21 12 21z"/></svg></div>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">致 · 我最珍贵的人</div>
+    <h1>写给你的信</h1>
+    <p class="sub">这一次，我想把藏在心底的每一句话，连同这些日子的每一张笑脸，都轻轻交到你手上。</p>
+
+    <div class="hero-photo">
+      <div class="polaroid">
+        <div class="tape top"></div>
+        <img src="images/photo-01.jpg" alt="可爱的你">
+        <div class="cap">是你呀，一眼就心动</div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>往下读，是我最长情的告白</span>
+      <span class="arrow"></span>
+    </div>
+  </section>
+
+  <!-- letter body -->
+  <main class="letter-wrap">
+
+    <div class="divider">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.2-4.6-9.8-9.1C.6 8.8 2 5 5.6 5c2 0 3.4 1.1 4.4 2.7C11 6.1 12.4 5 14.4 5 18 5 19.4 8.8 17.8 11.9 19.2 4.6 12 21 12 21z"/></svg>
+    </div>
+
+    <p class="salutation">亲爱的：</p>
+
+    <div class="letter">
+
+      <p>当再次提起笔面对着这张空白的屏幕时，我的内心其实充满了各种各样汹涌却又无比温柔的情绪，因为我知道，写给你的文字无论有多长，好像都无法完全装下我对你那满溢出来的喜欢。刚才看着你有些怀疑地指着屏幕说这肯定不够五千字时，我不仅没有觉得被拆穿的窘迫，反而忍不住在心里笑出声来，觉得你连挑剔我写得不够多的时候都带着让人心软的可爱。你总是这样，敏锐又直率，像一束毫不讲理的光，轻易就能看穿我所有的笨拙与小心思。既然你认真地数了字数，那我就索性把这些日子以来藏在心底、连星星和月亮都偷偷倾诉过的秘密，全部毫无保留地向你铺陈开来。我想把我们相识以来的每一个画面、每一个瞬间、甚至连空气里飘荡的细微尘埃都重新拉回到眼前，用最长情的告白，去填满你所期待的每一个字眼。</p>
+
+      <div class="fig right rotate-r">
+        <div class="polaroid">
+          <div class="tape top"></div>
+          <img src="images/photo-06.jpg" alt="初遇的午后">
+          <div class="cap">初遇 · 那一眼</div>
+        </div>
+      </div>
+      <p>如果把我们的人生比作一本厚重而又漫长的书，那么遇见你的那一天绝对是最华丽也最惊艳的转折点。在那之前，我的世界其实是一幅早已被规划好线条和色彩的素描画，每一天的轨迹都平淡得像一杯温吞的白开水，没有波澜，也没有过多的惊喜。我习惯了一个人走过长长的街道，习惯了在傍晚独自看着夕阳把影子拉得细长，习惯了把所有的情绪都藏在严丝合缝的外壳里，以为日子就会这样波澜不惊地过下去。可是，你就像是一个毫无防备、莽撞又美丽的意外，带着满身春天和阳光的味道，毫无征兆地闯了进来。我还清晰地记得我们真正产生交集的那天，那是一个极其平常的午后，阳光透过窗户洒在桌面上，空气里仿佛漂浮着金色的微尘。你因为某个问题转过头来向我求助，那一瞬间，窗外的喧嚣好像瞬间被按下了静音键，我的视线里只剩下你的眼睛。你的眼眸里仿佛盛满了整片星空，明亮、清澈，带着一丝丝初相识的羞涩与好奇。就是在那短短的几秒钟里，我听到了自己内心深处某种坚固的东西轰然倒塌的声音，取而代之的是一颗因为你而开始疯狂失控的心脏。</p>
+
+      <div class="fig left rotate-l">
+        <div class="polaroid">
+          <div class="tape top"></div>
+          <img src="images/photo-04.jpg" alt="悄悄暗恋的心事">
+          <div class="cap">悄悄地，喜欢上你</div>
+        </div>
+      </div>
+      <p>从那一刻起，我的世界彻底失去了原本的秩序，所有的思绪像脱缰的野马一样，不受控制地全部朝着你的方向奔去。我开始渴望每一次能见到你的机会，哪怕只是在走廊上擦肩而过的匆匆一瞥，都能让我在接下来的整整一个下午里忍不住嘴角上扬。我会开始留意你穿什么颜色的衣服，会记住你说话时带着点俏皮的语调，会在你笑起来的时候悄悄在心里记下那个让人安心的弧度。这种暗恋的心情酸酸甜甜的，像一颗没有完全剥开糖纸的水果硬糖，还没吃到嘴里就已经觉得满心都是甜美的期待。我知道自己在你面前总是表现得不够自然，有时候甚至会因为过度的紧张而变得手足无措，生怕自己说错话或者做错事，给你留下了不好的印象。为了能在你面前显得稍微成熟一点、稳重一点，我会在出门前对着镜子反复整理好几遍衣领，会偷偷练习怎么跟你自然地打招呼，甚至会在脑海里预演无数次和你对话的场景。现在回想起来，当初那些患得患失的小心思，原来全都是因为太喜欢、太害怕失去而萌生出的最真挚的温柔。</p>
+
+      <div class="fig right rotate-r">
+        <div class="polaroid">
+          <div class="tape top"></div>
+          <img src="images/photo-07.jpg" alt="确认关系的心动">
+          <div class="cap">从此，心里只有你</div>
+        </div>
+      </div>
+      <p>而当我们在某个阳光正好、微风不燥的日子里，终于确立了恋人关系的那一刻，我感觉自己像是瞬间拥有了全世界最珍贵的宝藏。那是属于我们的初恋期，是一个连呼吸都带着青草与橘子汽水香味的奇妙阶段。我们开始名正言顺地牵起对方的手，开始毫无顾忌地分享彼此生活里每一个微不足道的瞬间。我还记得我们第一次正式牵手的那天傍晚，夕阳把天空染成了温柔的橘红色和绯红相间的模样，我们并肩走在公园的石板小路上。一开始，我们的手指只是若即若离地在空气中触碰，每一次轻轻的擦过都像是一次微小的电流通过全身，让人紧张得连指尖都在微微发颤。终于，你似乎鼓起勇气，或者说我再也克制不住内心的渴望，我的手掌紧紧包裹住了你有些冰凉的小手。那一刻，时间仿佛在这一秒放慢了脚步，周围的一切喧嚣都化作了虚无，我能清晰地感受到你掌心传来的温度，那是一种让我觉得无比踏实、无比安心的力量。原来两个人的世界可以这样温暖，原来人与人之间最深沉的羁绊可以从一个简单的牵手开始。从那以后，我的手仿佛就有了专属的归宿，无论走到哪里，只要能被你紧紧握在手心里，我就觉得哪怕前方是狂风暴雨，也有了足够的底气去面对。</p>
+
+      <div class="fig left rotate-l">
+        <div class="polaroid">
+          <div class="tape top"></div>
+          <img src="images/photo-08.jpg" alt="热恋里的傻气">
+          <div class="cap">热恋 · 幼稚又甜蜜</div>
+        </div>
+      </div>
+      <p>热恋中的人总是免不了有各种各样说不完的情话和幼稚的小举动，而这些看似平淡无奇的琐碎，却构成了我们之间最闪闪发光的记忆。我开始变得贪心起来，贪恋每一个和你在一起的清晨与日落。每天睁开眼的第一件事，不再是急着去抓枕头边的手机看时间，而是习惯性地在对话框里敲下"早安"，想象着你揉着惺忪的睡眼看到消息时嘴角微微上扬的可爱模样。而在夜晚即将入睡前的最后几分钟，也一定要听到你的声音或者收到你的晚安，才能把这一天圆满地画上句号。我们会在深夜的街头压马路，从天南地北的八卦聊到各自童年时期的糗事，从喜欢的电影聊到对未来的种种幻想。有时候明明已经说了好几次"再见"，却依然站在路灯下拉着手舍不得分开，每一次转身都带着依依不舍的回眸，仿佛只要多看一眼，就能把对方的模样更深地刻进脑海里。你会在吃冰淇淋的时候故意把奶油蹭到鼻尖上，然后像个恶作剧得逞的小猫一样看着我笑，而我则会无奈又宠溺地拿出纸巾轻轻帮你擦拭；你会在看到路边流浪的小猫时停下脚步蹲下来温柔地抚摸，眼里闪烁着比繁星还要耀眼的光芒，那一刻我看着你的侧脸，心里软得一塌糊涂，恨不得把全世界所有的美好都捧到你的面前。</p>
+
+      <div class="fig right rotate-r">
+        <div class="polaroid">
+          <div class="tape top"></div>
+          <img src="images/photo-05.jpg" alt="成长中的我们">
+          <div class="cap">吵过闹过，依然是你</div>
+        </div>
+      </div>
+      <p>初恋之所以让人刻骨铭心，或许正是因为它带着一种毫无保留的纯粹与青涩。在这个过程里，我们不仅在学着怎么去爱对方，更在学着怎么去成为一个更好的人。因为有了你，我开始收敛起自己偶尔会有的坏脾气和小孩子心性，开始变得更加有耐心、更加懂得去体谅和包容。我不再觉得妥协是一件委屈的事情，因为只要能看到你开心的笑脸，所有的退让都变成了一种心甘情愿的甜蜜。当然，我们也会有偶尔闹别扭的时候。有时候可能只是一句无心的话，或者一个不够周全的举动，就会让彼此心里泛起酸涩的涟漪。那种因为太在乎对方而产生的小小患得患失，现在想来也是爱情里不可或缺的调味剂。我还记得那次因为一点小误会，我们俩都倔强着不肯先低头，那一整天空气都仿佛凝固了一般，我的心里难受得像压了一块巨石，连呼吸都觉得有些沉重。看着手机屏幕里停留在很久以前的对话框，那种空落落的感觉让我深刻地意识到，你对我的重要性早已远远超出了我的想象。好在，我们都没有错过彼此。当我们在傍晚重新面对面站在一起，你微微红着眼睛看着我，而我一把将你拥入怀中时，所有的冷战和委屈都在那个紧紧的拥抱里烟消云散。那一刻我无比清晰地明白，真正的爱情从来不是没有争吵，而是吵过之后依然想要紧紧牵着对方的手，走向更远的未来。</p>
+
+      <p>你的存在，治愈了我过去所有的孤单与不安。在遇到你之前，我从未想过自己会如此深切地去渴望一个永远。对于未来，我曾经是一个极其悲观或者说缺乏安全感的人，总觉得世事无常，所有的承诺不过是转瞬即逝的烟火。可是，当你的手毫无保留地交托给我，当你用那种坚定的眼神看着我、告诉我你也在期待我们的以后时，我心里的那些防线彻底土崩瓦解。我开始认真地规划每一个有你的明天。我想象着在未来的某个春暖花开的日子里，和你一起去郊外看满山遍野的油菜花，把风筝放飞在湛蓝的天空下；我想象着在盛夏的夜晚，坐在院子里吃着冰镇西瓜，听着窗外的蝉鸣，感受着你靠在我肩膀上的温热触感；我想象着在金黄的秋天里，踩着满地落叶发出的沙沙声响，和你手牵着手漫步在异国他乡的古老街道；我还想象着在漫天飞雪的隆冬腊月，我们裹着厚厚的大衣，在雪地里踩出一串串深深浅浅的脚印，然后回过头相视一笑，哈出的白气在空气中久久不散。这些画面在我的脑海里已经排练了千百遍，而每一个画面的女主角，自始至终都只有你一个人。</p>
+
+      <div class="fig left rotate-l">
+        <div class="polaroid">
+          <div class="tape top"></div>
+          <img src="images/photo-09.jpg" alt="想象中的未来">
+          <div class="cap">未来的每一天，有你</div>
+        </div>
+      </div>
+      <p>时间真的能改变很多东西，但它改变不了我对你的满腔热忱。从最初的心跳加速到如今的相濡以沫，从一开始的青涩试探到现在的深信不疑，我们在初恋的旅程中跌跌撞撞地成长着，把每一天都过成了值得珍藏一生的诗篇。有时候我会忍不住感叹命运的神奇，在这个拥有数十亿人口的广袤世界上，我们竟然能跨越千山万水、穿过人山人海，恰好在那个最合适的节点相遇、相知、相爱。这不是偶然，这是生命里最温柔的奇迹。我想把所有的情话都写进写给你的信里，把所有的浪漫都揉进对你的每一个拥抱里。亲爱的，谢谢你走进了我的生命，用你那纯粹而热烈的爱，把我的世界装点得如此绚丽多彩。谢谢你在我难过时给我肩膀，在我迷茫时给我方向，在我开心时陪我一起放声大笑。</p>
+
+      <p>未来的路还很长，前方或许还会有意想不到的风景和考验，但我一点也不害怕，因为我手里握着你给的勇气和爱。无论未来的日子是晴空万里还是风雨交加，我都想紧紧地牵着你的手，绝不放开。让我们就这样一直走下去吧，把初恋时的每一份悸动延续成一辈子的相守，直到岁月的尽头，初心依然如故。</p>
+
+      <div class="clearfix"></div>
+    </div>
+  </main>
+
+  <!-- gallery -->
+  <section>
+    <div class="gallery-title">我们的小小相册</div>
+    <div class="gallery">
+      <div class="polaroid">
+        <div class="tape top"></div>
+        <img src="images/photo-02.jpg" alt="日常瞬间一">
+        <div class="cap">日常 · 傻笑</div>
+      </div>
+      <div class="polaroid">
+        <div class="tape top"></div>
+        <img src="images/photo-03.jpg" alt="日常瞬间二">
+        <div class="cap">碎片 · 拼成想念</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- signature -->
+  <section class="signature">
+    <div class="divider">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.2-4.6-9.8-9.1C.6 8.8 2 5 5.6 5c2 0 3.4 1.1 4.4 2.7C11 6.1 12.4 5 14.4 5 18 5 19.4 8.8 17.8 11.9 19.2 4.6 12 21 12 21z"/></svg>
+    </div>
+    <p class="line">爱你的，此刻与未来的每一天</p>
+    <p class="name">写信人</p>
+    <svg class="heart-seal" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.2-4.6-9.8-9.1C.6 8.8 2 5 5.6 5c2 0 3.4 1.1 4.4 2.7C11 6.1 12.4 5 14.4 5 18 5 19.4 8.8 17.8 11.9 19.2 4.6 12 21 12 21z"/></svg>
+  </section>
+
+  <footer>MADE WITH LOVE · 只属于我们的信</footer>
+
+</body>
+</html>
